@@ -1,47 +1,18 @@
 
 SET NAMES utf8mb4;
 
+-- Chạy lại từ đầu: xóa toàn bộ database sprint_1 (cả bảng, dữ liệu, trigger) rồi tạo mới.
+-- Cảnh báo: mọi dữ liệu đang có trong sprint_1 sẽ mất.
+-- Cách cũ (CREATE DATABASE không kèm DROP) báo lỗi 1007 "database exists" ở lần chạy thứ hai,
+-- còn các lệnh DROP TABLE viết chữ thường không khớp tên bảng chữ hoa trên MySQL Linux.
+DROP DATABASE IF EXISTS sprint_1;
+
 CREATE DATABASE sprint_1
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 USE sprint_1;
 
--- Xóa các bảng tham chiếu ho_so trước, sau đó xóa ho_so.
-DROP TABLE IF EXISTS sprint_1.danh_gia;
-DROP TABLE IF EXISTS sprint_1.bao_cao_tuan;
-DROP TABLE IF EXISTS sprint_1.nhiem_vu;
-DROP TABLE IF EXISTS sprint_1.hop_dong;
-DROP TABLE IF EXISTS sprint_1.tai_lieu;
-DROP TABLE IF EXISTS sprint_1.cham_cong;
-DROP TABLE IF EXISTS sprint_1.don_nghi_phep;
-DROP TABLE IF EXISTS sprint_1.phu_cap;
-DROP TABLE IF EXISTS sprint_1.yeu_cau_ho_tro;
-DROP TABLE IF EXISTS sprint_1.ho_so;
-
--- nhom_lich_lam_viec tham chiếu cả nhom và lich_lam_viec nên phải xóa trước hai bảng này.
-DROP TABLE IF EXISTS sprint_1.nhom_lich_lam_viec;
-DROP TABLE IF EXISTS sprint_1.nhom;
-DROP TABLE IF EXISTS sprint_1.cac_ngay_lam_viec;
-DROP TABLE IF EXISTS sprint_1.lich_lam_viec;
-DROP TABLE IF EXISTS sprint_1.chuong_trinh_thuc_tap;
-
--- Xóa thực tập sinh và mentor trước các bảng danh mục liên quan.
-DROP TABLE IF EXISTS sprint_1.thuc_tap_sinh;
-DROP TABLE IF EXISTS sprint_1.mentor;
-DROP TABLE IF EXISTS sprint_1.truong_nganh;
-DROP TABLE IF EXISTS sprint_1.nganh_hoc;
-DROP TABLE IF EXISTS sprint_1.truong_dai_hoc;
-DROP TABLE IF EXISTS sprint_1.phong_ban;
-
--- Xóa các bảng tham chiếu tài khoản, sau đó xóa tài khoản và các bảng phân quyền.
-DROP TABLE IF EXISTS sprint_1.nhat_ky_hoat_dong;
-DROP TABLE IF EXISTS sprint_1.thong_bao;
-DROP TABLE IF EXISTS sprint_1.tai_khoan;
-DROP TABLE IF EXISTS sprint_1.vai_tro_quyen_han;
-DROP TABLE IF EXISTS sprint_1.quyen_han;
-DROP TABLE IF EXISTS sprint_1.vai_tro;
-
--- Xem các bảng còn lại. Kết quả trống nếu sprint_1 chỉ chứa các bảng dự án.
+-- Database vừa tạo phải rỗng. Kết quả lệnh dưới đây trống.
 SHOW TABLES FROM sprint_1;
 
 
