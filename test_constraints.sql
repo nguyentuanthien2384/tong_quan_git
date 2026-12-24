@@ -127,25 +127,30 @@ SELECT ngay, gio_check_in, gio_check_out, tong_gio_lam FROM CHAM_CONG WHERE id =
 -- 2.1. NOT NULL: cột bắt buộc phải có dữ liệu
 -- ---------------------------------------------------------------------
 
--- [NN-01] Hợp lệ: chỉ nhập 3 cột bắt buộc, các cột cho phép NULL được bỏ trống.
+-- [NN-01] Hợp lệ: chỉ nhập 4 cột bắt buộc (email, mat_khau, ho_ten, id_vai_tro), các cột cho phép NULL được bỏ trống.
 -- Mong đợi: OK
-INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten)
-VALUES ('nn01@test.vn', 'mat_khau_da_ma_hoa', 'Trần Văn A');
+INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, id_vai_tro)
+VALUES ('nn01@test.vn', 'mat_khau_da_ma_hoa', 'Trần Văn A', 3);
 
 -- [NN-02] Không hợp lệ: email = NULL.
 -- Mong đợi: Lỗi 1048 Column 'email' cannot be null
-INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten)
-VALUES (NULL, 'mat_khau_da_ma_hoa', 'Trần Văn B');
+INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, id_vai_tro)
+VALUES (NULL, 'mat_khau_da_ma_hoa', 'Trần Văn B', 3);
 
 -- [NN-03] Không hợp lệ: ho_ten = NULL.
 -- Mong đợi: Lỗi 1048 Column 'ho_ten' cannot be null
-INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten)
-VALUES ('nn03@test.vn', 'mat_khau_da_ma_hoa', NULL);
+INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, id_vai_tro)
+VALUES ('nn03@test.vn', 'mat_khau_da_ma_hoa', NULL, 3);
 
 -- [NN-04] Không hợp lệ: bỏ qua cột mat_khau (cột bắt buộc, không có DEFAULT).
 -- Mong đợi: Lỗi 1364 Field 'mat_khau' doesn't have a default value
-INSERT INTO TAI_KHOAN (email, ho_ten)
-VALUES ('nn04@test.vn', 'Trần Văn C');
+INSERT INTO TAI_KHOAN (email, ho_ten, id_vai_tro)
+VALUES ('nn04@test.vn', 'Trần Văn C', 3);
+
+-- [NN-04b] Không hợp lệ: tài khoản không có vai trò (id_vai_tro = NULL).
+-- Mong đợi: Lỗi 1048 Column 'id_vai_tro' cannot be null
+INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, id_vai_tro)
+VALUES ('nn04b@test.vn', 'mat_khau_da_ma_hoa', 'Trần Văn K', NULL);
 
 -- [NN-05] Không hợp lệ: sửa ho_ten thành NULL.
 -- Mong đợi: Lỗi 1048 Column 'ho_ten' cannot be null
@@ -187,18 +192,18 @@ VALUES ('CUOI_KY', NULL, NULL, NULL, 1, 1);
 
 -- [UQ-01] Không hợp lệ: trùng email với tài khoản id = 1.
 -- Mong đợi: Lỗi 1062 Duplicate entry 'admin@test.vn'
-INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten)
-VALUES ('admin@test.vn', 'mat_khau_da_ma_hoa', 'Người Trùng Email');
+INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, id_vai_tro)
+VALUES ('admin@test.vn', 'mat_khau_da_ma_hoa', 'Người Trùng Email', 3);
 
 -- [UQ-02] Không hợp lệ: trùng số căn cước.
 -- Mong đợi: Lỗi 1062 Duplicate entry '001090000001'
-INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, so_can_cuoc)
-VALUES ('uq02@test.vn', 'mat_khau_da_ma_hoa', 'Người Trùng CCCD', '001090000001');
+INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, so_can_cuoc, id_vai_tro)
+VALUES ('uq02@test.vn', 'mat_khau_da_ma_hoa', 'Người Trùng CCCD', '001090000001', 3);
 
 -- [UQ-03] Hợp lệ: nhiều tài khoản cùng để trống số căn cước (NULL không tính là trùng).
 -- Mong đợi: OK (tài khoản nn01@test.vn ở NN-01 cũng có so_can_cuoc = NULL)
-INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten)
-VALUES ('uq03@test.vn', 'mat_khau_da_ma_hoa', 'Lê Thị D');
+INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, id_vai_tro)
+VALUES ('uq03@test.vn', 'mat_khau_da_ma_hoa', 'Lê Thị D', 3);
 
 -- [UQ-04] Không hợp lệ: trùng mã phòng ban.
 -- Mong đợi: Lỗi 1062 Duplicate entry 'PB_IT'
@@ -248,13 +253,13 @@ INSERT INTO VAI_TRO_QUYEN_HAN (id_vai_tro, id_quyen_han) VALUES (1, 1);
 
 -- [CK-01] Hợp lệ: gioi_tinh nằm trong danh sách ('NAM', 'NU', 'KHAC').
 -- Mong đợi: OK
-INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, gioi_tinh)
-VALUES ('ck01@test.vn', 'mat_khau_da_ma_hoa', 'Đỗ Văn E', 'KHAC');
+INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, gioi_tinh, id_vai_tro)
+VALUES ('ck01@test.vn', 'mat_khau_da_ma_hoa', 'Đỗ Văn E', 'KHAC', 3);
 
 -- [CK-02] Không hợp lệ: gioi_tinh ngoài danh sách.
 -- Mong đợi: Lỗi 3819 Check constraint ... is violated
-INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, gioi_tinh)
-VALUES ('ck02@test.vn', 'mat_khau_da_ma_hoa', 'Đỗ Văn F', 'X');
+INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, gioi_tinh, id_vai_tro)
+VALUES ('ck02@test.vn', 'mat_khau_da_ma_hoa', 'Đỗ Văn F', 'X', 3);
 
 -- [CK-03] Không hợp lệ: trang_thai tài khoản ngoài danh sách ('HOAT_DONG', 'KHOA').
 -- Mong đợi: Lỗi 3819
@@ -347,8 +352,8 @@ INSERT INTO PHU_CAP (thang_nam, so_tien, id_ho_so, id_nguoi_ghi_nhan) VALUES ('0
 
 -- [CK-24] Không hợp lệ: ngày sinh sau hôm nay (kiểm tra bằng trigger, không phải CHECK).
 -- Mong đợi: Lỗi 1644 Ngày sinh không được sau hôm nay.
-INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, ngay_sinh)
-VALUES ('ck24@test.vn', 'mat_khau_da_ma_hoa', 'Sinh Ngày Mai', CURDATE() + INTERVAL 1 DAY);
+INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, ngay_sinh, id_vai_tro)
+VALUES ('ck24@test.vn', 'mat_khau_da_ma_hoa', 'Sinh Ngày Mai', CURDATE() + INTERVAL 1 DAY, 3);
 
 
 -- ---------------------------------------------------------------------
@@ -358,7 +363,7 @@ VALUES ('ck24@test.vn', 'mat_khau_da_ma_hoa', 'Sinh Ngày Mai', CURDATE() + INTE
 
 -- [DF-01] Tài khoản: trang_thai mặc định 'HOAT_DONG', ngay_tao mặc định là thời điểm thêm.
 -- Mong đợi: OK, SELECT trả về trang_thai = HOAT_DONG, ngay_tao = thời điểm vừa chạy
-INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten) VALUES ('df01@test.vn', 'mat_khau_da_ma_hoa', 'Phan Văn G');
+INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, id_vai_tro) VALUES ('df01@test.vn', 'mat_khau_da_ma_hoa', 'Phan Văn G', 3);
 SELECT email, trang_thai, ngay_tao FROM TAI_KHOAN WHERE email = 'df01@test.vn';
 
 -- [DF-02] Chương trình thực tập: trang_thai mặc định 'NHAP'.
@@ -419,13 +424,13 @@ SELECT thang_nam, trang_thai FROM PHU_CAP WHERE thang_nam = '07/2026';
 
 -- [DF-13] Dùng từ khoá DEFAULT thay vì bỏ qua cột.
 -- Mong đợi: OK, SELECT trả về trang_thai = HOAT_DONG
-INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, trang_thai) VALUES ('df13@test.vn', 'mat_khau_da_ma_hoa', 'Hồ Văn H', DEFAULT);
+INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, trang_thai, id_vai_tro) VALUES ('df13@test.vn', 'mat_khau_da_ma_hoa', 'Hồ Văn H', DEFAULT, 3);
 SELECT email, trang_thai FROM TAI_KHOAN WHERE email = 'df13@test.vn';
 
 -- [DF-14] Không hợp lệ: ghi NULL vào cột có DEFAULT. DEFAULT chỉ dùng khi bỏ qua cột,
 -- còn ghi NULL rõ ràng thì vẫn vi phạm NOT NULL.
 -- Mong đợi: Lỗi 1048 Column 'trang_thai' cannot be null
-INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, trang_thai) VALUES ('df14@test.vn', 'mat_khau_da_ma_hoa', 'Hồ Văn I', NULL);
+INSERT INTO TAI_KHOAN (email, mat_khau, ho_ten, trang_thai, id_vai_tro) VALUES ('df14@test.vn', 'mat_khau_da_ma_hoa', 'Hồ Văn I', NULL, 3);
 
 -- [DF-15] Không hợp lệ: ghi NULL vào ngay_gui (có DEFAULT CURRENT_TIMESTAMP).
 -- Mong đợi: Lỗi 1048 Column 'ngay_gui' cannot be null

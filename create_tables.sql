@@ -95,7 +95,7 @@ CREATE TABLE TAI_KHOAN (
     so_can_cuoc    VARCHAR(20)   NULL UNIQUE,
     trang_thai     VARCHAR(20)   NOT NULL DEFAULT 'HOAT_DONG',
     ngay_tao       DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    id_vai_tro     INT           NULL,
+    id_vai_tro     INT           NOT NULL,  -- Mỗi tài khoản bắt buộc có một vai trò.
 
     CHECK (gioi_tinh IN ('NAM', 'NU', 'KHAC')),
     CHECK (trang_thai IN ('HOAT_DONG', 'KHOA')),
