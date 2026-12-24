@@ -1,1 +1,1 @@
-## Nhiệm vụ : Viết CREATE TABLE theo thứ tự phụ thuộc. Khai báo khoá chính, khoá ngoại và ràng buộc.
+### Nhiệm vụ : Kiểm thử các ràng buộc dữ liệu như NOT NULL, UNIQUE, CHECK, DEFAULT bằng các trường hợp dữ liệu hợp lệ và không hợp lệ
