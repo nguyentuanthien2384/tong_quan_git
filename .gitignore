@@ -1,0 +1,14 @@
+# Moi truong ao va phu thuoc
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Du lieu tam va nhat ky van hanh
+*.log
+temp/
+output/
+
+# Thong tin bao mat ca nhan
+.env
+secrets.json
